@@ -752,7 +752,6 @@ void multiplyQueryByDatabase(
             size_t idx_a_base = z * (2*dim0*n1_padded);
             size_t idx_b_base = z * (num_per * n2 * dim0 * n0);
             if (random_data) idx_b_base = (z % dummyWorkingSet) * (num_per * n2 * dim0 * n0);
-            // idx_a_base stays z*(2*dim0*n1_padded) (AVX2 path wrongly zeroed it)
             // if (true) {//(z % 256 == 0) {
             //     b_inp = _mm256_stream_load_si256((__m256i const*)(&database[(z%4) * 4]));
             //     a1 = _mm256_stream_load_si256((__m256i const *) &reorientedCiphertexts[(z%4) * 4]);
